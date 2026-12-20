@@ -1,0 +1,28 @@
+* Rangkaian Op-Amp Integrator Miller Lorenz (Uji Recovery & AWGN)
+.options reltol=1e-3 abstol=1e-6 vntol=1e-4 method=trap maxord=2
+.ic v(u)=-0.613469 v(v)=-0.765384 v(w)=1.961926
+
+B_iu   0 u_sum I={ -1e-6 * 10 * (V(v) - V(u)) }
+C_u    u_sum u 1u
+R_ufb  u_sum u 100Meg
+E_u    u_pre 0 VALUE={ -1e5 * V(u_sum) }
+R_uo   u_pre u 10
+
+B_iv   0 v_sum I={ -1e-6 * (25.5686 * V(u) - V(v) - 10 * V(u) * V(w)) }
+C_v    v_sum v 1u
+R_vfb  v_sum v 100Meg
+E_v    v_pre 0 VALUE={ -1e5 * V(v_sum) }
+R_vo   v_pre v 10
+
+B_iw   0 w_sum I={ -1e-6 * (10 * V(u) * V(v) - 2.6667 * V(w)) }
+C_w    w_sum w 1u
+R_wfb  w_sum w 100Meg
+E_w    w_pre 0 VALUE={ -1e5 * V(w_sum) }
+R_wo   w_pre w 10
+
+.tran 0.01 5.0 uic
+.control
+run
+wrdata rec_rx_rec_2.txt v(u) v(v) v(w)
+.endc
+.end

@@ -1,0 +1,5 @@
+Skenario,Kanal_AWGN_dB,Recovery_Time_s,MSE,SNR_dB,Korelasi
+Recovery Out-of-Sync (Resync t=10s),Bebas Derau,N/A,2.803225e+00,-9.85,+0.2916
+Re-keying Sinkron + AWGN,40,N/A,2.471347e-03,20.69,+0.9958
+Re-keying Sinkron + AWGN,25,N/A,7.709467e-02,5.75,+0.8897
+Re-keying Sinkron + AWGN,15,N/A,7.908825e-01,-4.36,+0.5062

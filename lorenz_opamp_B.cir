@@ -1,0 +1,34 @@
+* Rangkaian Op-Amp Integrator Miller Osilator Chaotic Lorenz
+.options reltol=1e-3 abstol=1e-6 vntol=1e-4 method=trap maxord=2
+.ic v(u)=0.1 v(v)=0.0 v(w)=0.0
+
+* --- Blok Integrator U (x/10) ---
+* dU/dt = 10*(V - U) -> I_in = -1e-6 * 10 * (V(v) - V(u))
+B_iu   0 u_sum I={ -1e-6 * 10 * (V(v) - V(u)) }
+C_u    u_sum u 1u
+R_ufb  u_sum u 100Meg
+E_u    u_pre 0 VALUE={ -1e5 * V(u_sum) }
+R_uo   u_pre u 10
+
+* --- Blok Integrator V (y/10) ---
+* dV/dt = rho*U - V - 10*U*W
+B_iv   0 v_sum I={ -1e-6 * (28.4235 * V(u) - V(v) - 10 * V(u) * V(w)) }
+C_v    v_sum v 1u
+R_vfb  v_sum v 100Meg
+E_v    v_pre 0 VALUE={ -1e5 * V(v_sum) }
+R_vo   v_pre v 10
+
+* --- Blok Integrator W (z/10) ---
+* dW/dt = 10*U*V - (8/3)*W
+B_iw   0 w_sum I={ -1e-6 * (10 * V(u) * V(v) - 2.6667 * V(w)) }
+C_w    w_sum w 1u
+R_wfb  w_sum w 100Meg
+E_w    w_pre 0 VALUE={ -1e5 * V(w_sum) }
+R_wo   w_pre w 10
+
+.tran 0.01 20.0 uic
+.control
+run
+wrdata lorenz_opamp_B.txt v(u) v(v) v(w)
+.endc
+.end

@@ -1,0 +1,18 @@
+* Uji Summing Amplifier Chaotic Masking
+V_c   in_c  0   SIN(0 1.0 20)
+V_s   in_s  0   SIN(0 1.0 2)
+
+R1    in_c  n_inv 10000.0
+R2    in_s  n_inv 125000.0
+Rf    n_inv vout  10000.0
+
+* Model op-amp sederhana dengan penguatan besar dan saturasi +/- 12V
+E_op  vout_raw 0 VALUE={ -100000 * V(n_inv) }
+B_sat vout     0 V={ max(-12, min(12, V(vout_raw))) }
+
+.tran 0.5m 1.0
+.control
+run
+wrdata summing_amp.txt v(in_c) v(in_s) v(vout)
+.endc
+.end

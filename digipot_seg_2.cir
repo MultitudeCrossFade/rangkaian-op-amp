@@ -1,0 +1,18 @@
+* Segmen Summing Amplifier dengan Rf Dinamis
+V_c   in_c  0   SIN(0 1.0 20 0 0 3600.0)
+V_s   in_s  0   SIN(0 1.0 2  0 0 360.0)
+
+R1    in_c  n_inv 10000.0
+R2    in_s  n_inv 125000.0
+Rf    n_inv vout  9729.41
+
+* Model op-amp sederhana dengan saturasi +/- 12V
+E_op  vout_raw 0 VALUE={ -100000 * V(n_inv) }
+B_sat vout     0 V={ max(-12, min(12, V(vout_raw))) }
+
+.tran 0.0005 0.25
+.control
+run
+wrdata digipot_seg_2.txt v(in_c) v(in_s) v(vout)
+.endc
+.end

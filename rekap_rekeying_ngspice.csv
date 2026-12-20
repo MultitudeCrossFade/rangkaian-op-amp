@@ -1,0 +1,4 @@
+Skenario,MSE,SNR_dB,Korelasi
+Sinkron (Kunci & Counter Cocok),5.637004e-32,114.62,+1.0000
+Kunci Beda 1 Karakter (2027),7.282008e+00,-14.00,+0.0897
+Desinkronisasi (Counter +1 Blok),1.310109e+01,-16.55,+0.2717
